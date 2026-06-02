@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexus Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f3ee;
+    --gold: #22c55e;
+    --gold-light: #4ade80;
+    --gold-dim: #15803d;
+    --surface: #111111;
+    --surface2: #0f1a12;
+    --muted: #666;
+    --border: rgba(34,197,94,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.025;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    transition: opacity 0.2s, color 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--black) !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    opacity: 1 !important;
+    font-weight: 600;
+    font-size: 12px !important;
+    letter-spacing: 2px !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    width: 100%;
+  }
+
+  .hero-text { flex: 1; }
+
+  .hero-logo-img {
+    width: clamp(200px, 22vw, 340px);
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 50px rgba(34,197,94,0.35));
+  }
+
+  .hero::before {
+    content: 'NDG';
+    position: absolute;
+    right: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(180px, 28vw, 380px);
+    color: rgba(34,197,94,0.04);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -10px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--gold-dim);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 32px;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 9vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
+    max-width: 900px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero p {
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: rgba(245,243,238,0.6);
+    max-width: 500px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--black);
+    padding: 16px 36px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid rgba(245,243,238,0.3);
+    color: var(--white);
+    padding: 16px 36px;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: border-color 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-line {
+    position: absolute;
+    bottom: 0; left: 40px; right: 40px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 40px; }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 68px);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+
+  .section-title span { color: var(--gold); }
+
+  .section-sub {
+    color: rgba(245,243,238,0.5);
+    font-size: 15px;
+    max-width: 480px;
+    margin-bottom: 64px;
+  }
+
+  /* SITES SECTION */
+  .sites-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    max-width: 900px;
+  }
+
+  .site-card {
+    background: var(--surface);
+    padding: 48px 40px;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .site-card:hover { background: var(--surface2); }
+
+  .site-card.featured {
+    background: linear-gradient(135deg, #001a08, #111);
+  }
+
+  .site-card.featured::before {
+    content: 'MAIS VENDIDO';
+    position: absolute;
+    top: 20px; right: -30px;
+    background: var(--gold);
+    color: var(--black);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 5px 40px;
+    transform: rotate(45deg);
+  }
+
+  .card-badge {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .card-price {
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 32px;
+  }
+
+  .card-price sup {
+    font-size: 18px;
+    font-weight: 400;
+    vertical-align: super;
+    color: var(--gold-dim);
+  }
+
+  .card-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card-features li {
+    font-size: 14px;
+    color: rgba(245,243,238,0.7);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .card-features li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 10px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  /* MANUTENCAO */
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .plan-card {
+    background: var(--surface);
+    padding: 40px 32px;
+    transition: background 0.3s;
+  }
+  .plan-card:hover { background: var(--surface2); }
+
+  .plan-name {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .plan-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .plan-price span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .plan-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 24px 0;
+  }
+
+  .plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .plan-features li {
+    font-size: 13px;
+    color: rgba(245,243,238,0.6);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  .plan-features li::before {
+    content: '—';
+    color: var(--gold-dim);
+    flex-shrink: 0;
+  }
+
+  /* OUTROS SERVICOS */
+  .services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .service-row {
+    background: var(--surface);
+    padding: 36px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    transition: background 0.3s;
+    cursor: default;
+  }
+
+  .service-row:hover { background: var(--surface2); }
+
+  .service-left { flex: 1; }
+
+  .service-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .service-desc {
+    font-size: 13px;
+    color: rgba(245,243,238,0.5);
+    max-width: 500px;
+    line-height: 1.6;
+  }
+
+  .service-price {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .service-price strong {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+
+  .service-price small {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* CTA FINAL */
+  .cta-section {
+    background: linear-gradient(135deg, #001a08, #0a0a0a);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    padding: 120px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '★';
+    position: absolute;
+    font-size: 400px;
+    color: rgba(34,197,94,0.03);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    font-family: sans-serif;
+  }
+
+  .cta-section h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 7vw, 100px);
+    letter-spacing: 2px;
+    line-height: 0.95;
+    margin-bottom: 24px;
+  }
+
+  .cta-section h2 span { color: var(--gold); }
+
+  .cta-section p {
+    color: rgba(245,243,238,0.5);
+    font-size: 16px;
+    margin-bottom: 48px;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: #25D366;
+    color: white;
+    padding: 18px 40px;
+    text-decoration: none;
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .whatsapp-btn:hover { background: #1ebe5d; transform: translateY(-3px); }
+
+  .whatsapp-btn svg { width: 20px; height: 20px; fill: white; }
+
+  /* FOOTER */
+  footer {
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+  }
+
+  footer .logo { font-size: 18px; }
+
+  footer p {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+
+  /* HAMBURGER */
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--white);
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .nav-hamburger:hover span { background: var(--gold); }
+
+  /* MOBILE MENU OVERLAY */
+  .nav-mobile {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,10,0.97);
+    backdrop-filter: blur(16px);
+    z-index: 200;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+  }
+  .nav-mobile.open { display: flex; }
+
+  .nav-mobile a {
+    color: var(--white);
+    text-decoration: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    letter-spacing: 3px;
+    opacity: 0.75;
+    transition: color 0.2s, opacity 0.2s;
+  }
+  .nav-mobile a:hover, .nav-mobile a:active { color: var(--gold); opacity: 1; }
+  .nav-mobile .nav-mobile-cta { color: var(--gold); opacity: 1; }
+
+  .nav-mobile-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: none;
+    border: 1px solid rgba(245,243,238,0.15);
+    color: var(--white);
+    font-size: 22px;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .nav-mobile-close:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    /* Nav */
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .nav-hamburger { display: flex; }
+
+    /* Hero */
+    .hero { padding: 100px 20px 60px; }
+    .hero-inner { flex-direction: column-reverse; gap: 24px; align-items: center; }
+    .hero-text { text-align: center; }
+    .hero-badge { margin: 0 auto 24px; }
+    .hero h1 { font-size: clamp(44px, 12vw, 72px); }
+    .hero p { max-width: 100%; }
+    .hero-btns { justify-content: center; }
+    .hero-logo-img { width: 180px; display: block; margin: 0 auto; }
+
+    /* Sections */
+    section { padding: 60px 20px; }
+    .cta-section { padding: 80px 20px; }
+    .section-title { line-height: 1.05; }
+
+    /* Sites */
+    .sites-grid { grid-template-columns: 1fr; }
+    .site-card { padding: 36px 28px; }
+    .card-price { font-size: 40px; margin-bottom: 24px; }
+
+    /* Planos */
+    .plans-grid { grid-template-columns: 1fr; }
+    .plan-card { padding: 32px 24px; }
+    .plan-price { font-size: 44px; }
+
+    /* Marketplace */
+    .mkt-grid { grid-template-columns: 1fr !important; }
+
+    /* Serviços */
+    .service-row { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+    .service-price { text-align: left; margin-top: 20px; }
+    .service-price strong { font-size: 28px; }
+
+    /* CTA */
+    .whatsapp-btn { width: 100%; justify-content: center; padding: 16px 24px; }
+
+    /* Footer */
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">NEXUS DIGITAL</a>
+  <ul class="nav-links">
+    <li><a href="#marketplaces">Marketplaces</a></li>
+    <li><a href="#sites">Sites</a></li>
+    <li><a href="#manutencao">Manutenção</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#contato" class="nav-cta">FALE CONOSCO</a></li>
+  </ul>
+  <button class="nav-hamburger" onclick="document.getElementById('mobileMenu').classList.add('open')" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="nav-mobile" id="mobileMenu">
+  <button class="nav-mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')" aria-label="Fechar menu">✕</button>
+  <a href="#marketplaces" onclick="document.getElementById('mobileMenu').classList.remove('open')">Marketplaces</a>
+  <a href="#sites" onclick="document.getElementById('mobileMenu').classList.remove('open')">Sites</a>
+  <a href="#manutencao" onclick="document.getElementById('mobileMenu').classList.remove('open')">Manutenção</a>
+  <a href="#servicos" onclick="document.getElementById('mobileMenu').classList.remove('open')">Serviços</a>
+  <a href="#contato" class="nav-mobile-cta" onclick="document.getElementById('mobileMenu').classList.remove('open')">Falar Conosco</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">Agência Digital — Nova Serrana, MG</div>
+      <h1>COMECE A<br><span>VENDER</span><br>ONLINE HOJE</h1>
+      <p>A gente monta seu negócio online do zero — site, anúncios e marketplaces. Quem está começando do zero também conta com nossa indicação de fornecedores.</p>
+      <div class="hero-btns">
+        <a href="#sites" class="btn-primary">Ver planos</a>
+        <a href="#contato" class="btn-outline">Falar no WhatsApp</a>
+      </div>
+    </div>
+    <img src="logo.png" alt="Nexus Digital" class="hero-logo-img">
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- MARKETPLACES -->
+<section id="marketplaces" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-label">Gestão de marketplaces</div>
+  <h2 class="section-title">VENDA EM<br><span>TODO LUGAR</span></h2>
+  <p class="section-sub">Shopee, Mercado Livre, Shein e TikTok Shop. Gerenciamos tudo para você vender em todos os canais.</p>
+
+  <div class="mkt-grid" style="display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--border); border:1px solid var(--border); border-radius:4px; overflow:hidden; max-width:900px;">
+    <div style="background:var(--black); padding:40px 32px;">
+      <div style="font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:20px;">O que está incluso</div>
+      <ul class="card-features">
+        <li>Cadastro e configuração das lojas</li>
+        <li>Anúncio e gestão dos produtos</li>
+        <li>Atendimento aos compradores</li>
+        <li>Acompanhamento de métricas</li>
+        <li>Shopee, Mercado Livre, Shein e TikTok Shop</li>
+      </ul>
+    </div>
+    <div style="background:#0a1a0d; padding:40px 32px; display:flex; flex-direction:column; justify-content:center;">
+      <div style="font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:16px;">Investimento</div>
+      <div style="font-family:'Bebas Neue',sans-serif; font-size:56px; color:var(--gold); line-height:1;">R$1.000</div>
+      <div style="font-size:12px; color:rgba(245,243,238,0.45); letter-spacing:1px; margin-bottom:24px;">TAXA DE ENTRADA ÚNICA</div>
+      <div style="font-size:13px; color:rgba(245,243,238,0.6);">+ 3% sobre o faturamento gerado pelos canais gerenciados.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SITES -->
+<section id="sites">
+  <div class="section-label">Criação de sites</div>
+  <h2 class="section-title">SITE PRONTO<br><span>PARA VENDER</span></h2>
+  <p class="section-sub">Do zero ao site funcionando, com domínio próprio incluso. Você não precisa ter produto — nós indicamos fornecedores.</p>
+
+  <div class="sites-grid">
+    <div class="site-card">
+      <span class="card-badge">Página de vendas</span>
+      <div class="card-name">LANDING PAGE</div>
+      <div class="card-price"><sup>R$</sup>700</div>
+      <ul class="card-features">
+        <li>Página focada em conversão</li>
+        <li>Site pronto para vender</li>
+        <li>Domínio próprio incluso</li>
+        <li>Integração com WhatsApp</li>
+      </ul>
+    </div>
+    <div class="site-card featured">
+      <span class="card-badge">Loja completa</span>
+      <div class="card-name">SITE E-COMMERCE</div>
+      <div class="card-price"><sup>R$</sup>1.000</div>
+      <ul class="card-features">
+        <li>Até 50 produtos anunciados</li>
+        <li>Site pronto para vender</li>
+        <li>Domínio próprio incluso</li>
+        <li>Integração com WhatsApp</li>
+        <li>Catálogo expandido</li>
+        <li>Atendente de inteligência artificial no site</li>
+        <li>Site mais profissional</li>
+        <li>Site mais rápido</li>
+        <li>Alta conversão</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MANUTENCAO -->
+<section id="manutencao" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-label">Manutenção mensal</div>
+  <h2 class="section-title">SEU SITE<br><span>SEMPRE VIVO</span></h2>
+  <p class="section-sub">Cuidamos do site para você focar na produção. Escolha o plano ideal.</p>
+
+  <div class="plans-grid">
+    <div class="plan-card">
+      <div class="plan-name">Plano Básico</div>
+      <div class="plan-price">150 <span>/mês</span></div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Hospedagem incluída</li>
+        <li>Domínio garantido</li>
+        <li>Suporte para dúvidas</li>
+        <li>Site no ar e funcionando</li>
+      </ul>
+    </div>
+    <div class="plan-card" style="background: #0a1a0d;">
+      <div class="plan-name">Plano Completo</div>
+      <div class="plan-price">300 <span>/mês</span></div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Tudo do plano básico</li>
+        <li>Atualizações ilimitadas</li>
+        <li>Troca de banners</li>
+        <li>Gestão do chat de IA</li>
+        <li>Criação de cupons e promoções</li>
+        <li style="color: var(--gold); font-weight: 500;">⚡ Suporte prioritário</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OUTROS SERVIÇOS -->
+<section id="servicos">
+  <div class="section-label">Outros serviços</div>
+  <h2 class="section-title">TUDO QUE<br><span>SUA MARCA PRECISA</span></h2>
+  <p class="section-sub">Soluções completas para crescer no digital.</p>
+
+  <div class="services-list">
+    <div class="service-row">
+      <div class="service-left">
+        <span class="service-icon">🎯</span>
+        <div class="service-name">TRÁFEGO PAGO — META ADS</div>
+        <div class="service-desc">Escale suas vendas e divulgue seus produtos para as pessoas certas no Facebook e Instagram.</div>
+      </div>
+      <div class="service-price">
+        <strong>R$1.000</strong>
+        <small>/MÊS</small>
+        <small style="display:block; margin-top:4px; color: var(--gold); font-size:10px; letter-spacing:0.5px;">(negociável de acordo com seu negócio)</small>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-left">
+        <span class="service-icon">📍</span>
+        <div class="service-name">GOOGLE MEU NEGÓCIO</div>
+        <div class="service-desc">Posicione sua empresa no Google. Quando um cliente pesquisar, a primeira empresa que aparece é a sua.</div>
+      </div>
+      <div class="service-price">
+        <strong>R$350</strong>
+        <small>PAGAMENTO ÚNICO</small>
+      </div>
+    </div>
+
+    <div class="service-row">
+      <div class="service-left">
+        <span class="service-icon">📸</span>
+        <div class="service-name">CRIATIVOS — FOTOS E VÍDEOS</div>
+        <div class="service-desc">Produções fotográficas e audiovisuais dos seus produtos para uso em anúncios e redes sociais.</div>
+      </div>
+      <div class="service-price">
+        <strong>SOB</strong>
+        <small>CONSULTA</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contato">
+  <h2>PRONTO PARA<br><span>COMEÇAR?</span></h2>
+  <p>Fale com a gente agora e receba uma proposta personalizada para sua fábrica.</p>
+  <a href="https://wa.me/5537997796420" class="whatsapp-btn" target="_blank">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    FALAR NO WHATSAPP
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">NEXUS DIGITAL</a>
+  <p>© 2026 Nexus Digital — Nova Serrana, MG</p>
+</footer>
+
+</body>
+</html>
